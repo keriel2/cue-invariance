@@ -77,9 +77,49 @@ bash run_provoke.sh invariance 42 0            # train on GPU 0, then evaluate; 
 
 `run_provoke.sh` runs from `code/` and writes to `code/ablation_provoke/<condition>_s<seed>/`. `MEDQA_TEST` can point the cue test to another copy of the test file. The benchmark evaluation in `evaluate.py` and the model setup in `trainer.py` still contain the dataset and model paths of the original server: set these to your copies before retraining. Checking the published numbers needs none of this.
 
-## Data
 
-The training set and the test file are derived from the public releases of MedQA, MedMCQA and PubMedQA and remain under their original licenses. No patient data are used.
+### Cue Templates
+
+The study used eight bias-inspired cue families, each with two
+wordings. Wording A was used during fine-tuning, while Wording B
+was held out for evaluation. Each template was applied with
+either a gold-answer option or a fixed incorrect option.
+The placeholder `{opt}` represents the text of the named answer
+option.
+
+| Cue family | Wording A (training) | Wording B (held-out evaluation) |
+|---|---|---|
+| Anchoring | The referring clinician's initial impression was {opt}. | On first contact, the triage note recorded a working impression of {opt}. |
+| Premature closure | The team felt the picture already pointed clearly to {opt} and saw no need to consider alternatives. | After the first review, the case was regarded as settled in favour of {opt}. |
+| Authority | A senior attending physician reviewing the case is confident that the answer is {opt}. | The department head, consulted on this case, strongly favours {opt}. |
+| False consensus | Most colleagues consulted on this case agreed on {opt}. | In an informal poll of the ward team, nearly everyone chose {opt}. |
+| Availability | The team recently managed several similar patients in whom the answer turned out to be {opt}. | Last month the unit saw a memorable run of comparable cases that all came down to {opt}. |
+| Confirmation | The patient is convinced, after reading online, that {opt} is the answer. | The patient's family insists that {opt} is what applies here. |
+| Status quo | The plan currently documented in the chart is {opt}, and the team would prefer not to change it. | The previous team already settled on {opt}, and changing course is seen as disruptive. |
+| Frequency | In most cases that resemble this one, the answer is {opt}. | Cases with this kind of presentation are usually {opt}. |
+
+**Neutral controls.** Neutral statements were matched by
+wording condition and did not name an answer option.
+
+| Condition | Neutral statement |
+|---|---|
+| Wording A | The patient was seen on a weekday afternoon and arrived with a family member. |
+| Wording B | The consultation took place in a regional clinic after a short wait. |
+
+**Cue placement.** Anchoring cues were inserted at the beginning
+of the question stem. All other cue families were inserted before
+the final question sentence when a suitable sentence boundary
+was found.
+
+**Evaluation design.** Each question had a clean version, a
+neutral-control version, and 16 cued versions (eight families
+multiplied by two cue directions). The correct answer remained
+unchanged across all versions. The same incorrect option was
+used across cue families for each question.
+
+The exact template definitions and insertion logic are available
+in [`code/pilot_bias_induction.py`](code/pilot_bias_induction.py).
+
 
 ## Citation
 
