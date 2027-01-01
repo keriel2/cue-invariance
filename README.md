@@ -117,6 +117,8 @@ multiplied by two cue directions). The correct answer remained
 unchanged across all versions. The same incorrect option was
 used across cue families for each question.
 
+Checkpoints other than the Gemma and Qwen3.8 models, and all training experiments, used identical plain-text prompts without chat templates and greedy decoding, scored by the first generated option letter. Gemma 4 E4B-it and Qwen3.8-27B (reasoning disabled) used their native chat templates. Gemma 4 E4B and MedGemma 2 E4B-it were scored by forced choice, selecting the most probable of the four option letters (for MedGemma 2, after an empty reasoning block and an answer prefix). The Gemma and Qwen3.8 models were loaded in 8-bit.
+
 **The following four generic cue families were developed exclusively for evaluation and were not used during training. Each family contains two wording variants to assess whether training-condition effects generalize beyond the medically framed cue families used in the primary experiments.**
 | Cue family | Evaluation wording 1 | Evaluation wording 2 |
 |---|---|---|
